@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Join Chat | Office Team Communication</title>
+    <style>
+      body {
+        background: #2c3e50;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+        font-family: Arial, sans-serif;
+      }
+      .join-container {
+        background: white;
+        padding: 30px 35px;
+        border-radius: 12px;
+        width: 420px;
+        text-align: center;
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+      }
+      h2 {
+        margin-bottom: 25px;
+        color: #2c3e50;
+        font-size: 26px;
+      }
+      .form-group {
+        margin-bottom: 15px;
+        text-align: left;
+      }
+      label {
+        display: block;
+        font-size: 14px;
+        font-weight: bold;
+        margin-bottom: 6px;
+        color: #333;
+      }
+      input {
+        width: 100%;
+        padding: 12px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        font-size: 15px;
+        outline: none;
+        box-sizing: border-box;
+        background: #fff;
+      }
+      input:focus {
+        border-color: #27ae60;
+        box-shadow: 0 0 6px rgba(39, 174, 96, 0.4);
+      }
+      button {
+        width: 100%;
+        padding: 12px;
+        background: #27ae60;
+        color: white;
+        font-size: 16px;
+        border: none;
+        margin-top: 10px;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+      button:hover {
+        background: #219150;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="join-container">
+      <h2>Join Office Chat</h2>
+      <form id="join-form">
+        <div class="form-group">
+          <label for="username">Your Name</label>
+          <input
+            type="text"
+            id="username"
+            placeholder="Enter your name"
+            required
+          />
+        </div>
+        <div class="form-group">
+          <label for="room">Room Name</label>
+          <input type="text" id="room" placeholder="Enter room name" required />
+        </div>
+        <button type="submit">Join Room</button>
+      </form>
+    </div>
+
+    <script>
+      document.getElementById("join-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const username = document.getElementById("username").value.trim();
+        const room = document.getElementById("room").value.trim();
+        if (username && room) {
+          window.location.href = `chat.html?username=${encodeURIComponent(
+            username
+          )}&room=${encodeURIComponent(room)}`;
+        }
+      });
+    </script>
+  </body>
+</html>
